@@ -2,7 +2,6 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import os 
-os.chdir("/Users/jillianeberhart/Desktop/Grad Fall 2026/STAT 5430/hw6/hw6_autograder/python/files")
 
 ### Question 3: Dogs -----------------------------------------------------------
 # Consider the following two data sets:

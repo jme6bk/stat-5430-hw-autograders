@@ -67,7 +67,6 @@ shoulderToShoulder <- function(n, BMat) {
 # MIDI 5.0.csv contains the essential elements of each militarized interstate 
 # incident, and MIDIP 5.0.csv describes the participants in each of those incidents.
 
-setwd("~/Desktop/Grad Fall 2026/STAT 5430/hw6/hw6_autograder/R")
 
 # Question 2a ------------------------------------------------------------------
 # Read in the four data sets and give them the names mida, midb, midi, and midp. 

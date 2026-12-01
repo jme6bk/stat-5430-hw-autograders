@@ -20,6 +20,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKDIR="$(mktemp -d)"
 cp "$1" "$WORKDIR/$SUBMISSION_NAME"
 cp -r "$HERE/tests" "$WORKDIR/tests"
+cp "$HERE"/*.csv "$WORKDIR/"
 
 cd "$WORKDIR"
 Rscript -e "
