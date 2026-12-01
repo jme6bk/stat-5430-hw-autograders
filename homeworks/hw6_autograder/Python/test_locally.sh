@@ -31,14 +31,17 @@ cp "$1" "$WORKDIR/$(basename "$1")"
 cp -r "$HERE/tests" "$WORKDIR/tests"
 cp "$HERE/otter_config.json" "$WORKDIR/otter_config.json"
 cp "$HERE/requirements.txt" "$WORKDIR/requirements.txt"
-cp "$HERE"/files/* "$WORKDIR/"
+cp "$HERE"/*.csv "$WORKDIR/"
 
 # Idempotent, offline, and fast — safe to run every time rather than making
 # it a separate manual setup step.
 python3 -m ipykernel install --user --name python3 >/dev/null 2>&1 || true
 
 cd "$WORKDIR"
-otter generate -t tests -r requirements.txt -o autograder.zip
+# Data files (e.g. iris.csv) must be passed to `otter generate` as support
+# files — otter run's grading sandbox only sees the submission and whatever
+# got bundled into autograder.zip, not everything sitting in $WORKDIR.
+otter generate -t tests -r requirements.txt -o autograder.zip "$WORKDIR"/*.csv
 mkdir results
 otter run --no-logo -a autograder.zip -o results "$(basename "$1")"
 

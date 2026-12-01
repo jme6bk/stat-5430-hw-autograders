@@ -63,8 +63,11 @@ test_that("2b: sameConflict is correct and midb is unchanged", {
   expect_equal(nrow(rows2), 2)
   expect_length(unique(rows2$sidea), 2)                   # opposite sides
   expect_true(sameConflict)
-  expect_equal(midb, read.csv("MIDB 5.0.csv", na.strings = "-9",
-                              strip.white = TRUE))        # not modified
+  # testthat runs this test with the working directory set to this file's
+  # own directory, not the submission's — test_path("..") points back at
+  # the parent dir where the data files actually live.
+  expect_equal(midb, read.csv(testthat::test_path("..", "MIDB 5.0.csv"),
+                              na.strings = "-9", strip.white = TRUE))        # not modified
 })
 
 
